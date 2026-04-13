@@ -1,0 +1,229 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.calculator {
+  background: #2d2d2d;
+  padding: 20px;
+  border-radius: 15px;
+  width: 320px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.display {
+  width: 100%;
+  height: 70px;
+  background: #1a1a1a;
+  border: none;
+  color: #fff;
+  font-size: 2.5rem;
+  text-align: right;
+  padding: 0 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  height: 60px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  background: #4d4d4d;
+  color: #fff;
+}
+
+.btn:active {
+  opacity: 0.7;
+}
+
+.number {
+  background: #4d4d4d;
+}
+
+.operator {
+  background: #ff9500;
+}
+
+.clear {
+  background: #a6a6a6;
+  color: #000;
+}
+
+.equals {
+  background: #ff9500;
+  grid-row: span 2; /* Makes = button tall */
+}
+.currency {
+  margin-top: 15px;
+  display: grid;
+  grid-template-columns: 1fr 20px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.currency select {
+  height: 45px;
+  border: none;
+  border-radius: 10px;
+  background: #4d4d4d;
+  color: #fff;
+  font-size: 1rem;
+  padding: 0 10px;
+}
+
+.convert {
+  grid-column: span 3;
+  height: 45px;
+  background: #3b82f6!important;
+  margin-top: 5px;
+}
+
+.rate-text {
+  grid-column: span 3;
+  color: #a6a6a6;
+  font-size: 0.8rem;
+  text-align: center;
+  margin-top: 5px;
+}
+.invoice {
+  margin-top: 20px;
+  border-top: 1px solid #4d4d4d;
+  padding-top: 15px;
+}
+
+.item-name {
+  width: 100%;
+  height: 45px;
+  background: #1a1a1a;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  padding: 0 15px;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.add-invoice {
+  width: 100%;
+  height: 45px;
+  background: #10b981!important;
+  margin-bottom: 15px;
+}
+
+.invoice-list {
+  background: #1a1a1a;
+  border-radius: 10px;
+  padding: 10px;
+  max-height: 150px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.invoice-item {
+  display: flex;
+  justify-content: space-between;
+  color: #fff;
+  padding: 8px 5px;
+  border-bottom: 1px solid #2d2d2d;
+  font-size: 0.9rem;
+}
+
+.invoice-item:last-child {
+  border-bottom: none;
+}
+
+.invoice-total {
+  display: flex;
+  justify-content: space-between;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 10px 5px;
+}
+
+.clear-invoice {
+  width: 100%;
+  height: 40px;
+  background: #ef4444!important;
+  font-size: 1rem;
+}
+// === INVOICE BUILDER FEATURE ===
+const itemNameInput = document.querySelector('.item-name');
+const addInvoiceBtn = document.querySelector('.add-invoice');
+const invoiceList = document.querySelector('.invoice-list');
+const totalAmount = document.querySelector('.total-amount');
+const clearInvoiceBtn = document.querySelector('.clear-invoice');
+
+let invoiceItems = []; // Stores all items
+
+// Add item to invoice
+addInvoiceBtn.addEventListener('click', () => {
+  const name = itemNameInput.value || 'Item'; // Default name if empty
+  const amount = parseFloat(currentInput);
+  const currency = toCurrency.value; // Uses whatever currency you last converted to
+  
+  if (amount === 0) {
+    alert('Calculate an amount first');
+    return;
+  }
+  
+  // Add to array
+  invoiceItems.push({ name, amount, currency });
+  
+  // Reset inputs
+  itemNameInput.value = '';
+  clearAll(); // Clear calculator display
+  display.value = '0';
+  
+  renderInvoice(); // Update the list on screen
+});
+
+// Draw the invoice list
+function renderInvoice() {
+  invoiceList.innerHTML = ''; // Clear old list
+  let total = 0;
+  
+  invoiceItems.forEach((item, index) => {
+    total += item.amount;
+    
+    const itemDiv = document.createElement('div');
+    itemDiv.className = 'invoice-item';
+    itemDiv.innerHTML = `
+      <span>${item.name}</span>
+      <span>${item.amount.toLocaleString()} ${item.currency}</span>
+    `;
+    invoiceList.appendChild(itemDiv);
+  });
+  
+  totalAmount.textContent = `${total.toLocaleString()} ${toCurrency.value}`;
+}
+
+// Clear invoice
+clearInvoiceBtn.addEventListener('click', () => {
+  invoiceItems = [];
+  renderInvoice();
+  totalAmount.textContent = '0';
+});
+
+.zero {
+  grid-column: span 2; /* Makes 0 button wide */
+}
